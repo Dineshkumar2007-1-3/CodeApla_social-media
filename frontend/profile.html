@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media App - Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <h1 class="logo">SocialHub</h1>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="profile.html" class="active">Profile</a></li>
+          <li><a href="#" id="logoutBtn" class="logout-btn">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <div class="profile-container">
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="profile-cover"></div>
+        <div class="profile-info">
+          <img id="profileAvatar" src="https://via.placeholder.com/120" alt="Profile Avatar" class="profile-avatar">
+          <div class="profile-details">
+            <h1 id="profileUsername">Username</h1>
+            <p id="profileBio">Bio goes here</p>
+            <p id="profileLocation"><i>📍</i> Location</p>
+            <div class="profile-stats">
+              <div class="stat">
+                <span class="stat-number" id="postsCount">0</span>
+                <span class="stat-label">Posts</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number" id="followersCount">0</span>
+                <span class="stat-label">Followers</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number" id="followingCount">0</span>
+                <span class="stat-label">Following</span>
+              </div>
+            </div>
+          </div>
+          <button id="editProfileBtn" class="btn btn-secondary">Edit Profile</button>
+        </div>
+      </div>
+
+      <!-- Edit Profile Modal -->
+      <div id="editProfileModal" class="modal hidden">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2>Edit Profile</h2>
+          <form id="editProfileForm">
+            <input type="text" id="editBio" placeholder="Bio" maxlength="150">
+            <input type="text" id="editAvatar" placeholder="Avatar URL">
+            <input type="text" id="editLocation" placeholder="Location">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- User's Posts -->
+      <div class="user-posts">
+        <h2>Posts</h2>
+        <div id="userPostsFeed" class="posts-feed">
+          <div class="loading">Loading posts...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Login -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div id="authForm">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <input type="email" id="loginEmail" placeholder="Email" required>
+          <input type="password" id="loginPassword" placeholder="Password" required>
+          <button type="submit" class="btn btn-primary">Login</button>
+          <p>Don't have an account? <a href="#" id="switchToRegister">Register here</a></p>
+        </form>
+        <form id="registerForm" style="display: none;">
+          <input type="text" id="registerUsername" placeholder="Username" required>
+          <input type="email" id="registerEmail" placeholder="Email" required>
+          <input type="password" id="registerPassword" placeholder="Password" required>
+          <button type="submit" class="btn btn-primary">Register</button>
+          <p>Already have an account? <a href="#" id="switchToLogin">Login here</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Profile-specific initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      loadUserProfile();
+      loadUserPosts();
+    });
+  </script>
+</body>
+</html>

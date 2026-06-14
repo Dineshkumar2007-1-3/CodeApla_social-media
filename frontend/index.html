@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media App - Feed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <h1 class="logo">SocialHub</h1>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="#" id="logoutBtn" class="logout-btn">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Left Sidebar -->
+      <aside class="sidebar left-sidebar">
+        <div class="sidebar-card">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#feed">Feed</a></li>
+            <li><a href="#trending">Trending</a></li>
+            <li><a href="#saved">Saved Posts</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Feed Section -->
+      <main class="feed">
+        <!-- Create Post Section -->
+        <div class="create-post">
+          <h2>Create a Post</h2>
+          <form id="postForm">
+            <textarea id="postContent" placeholder="What's on your mind?" required></textarea>
+            <input type="text" id="postImage" placeholder="Image URL (optional)">
+            <button type="submit" class="btn btn-primary">Post</button>
+          </form>
+        </div>
+
+        <!-- Posts Feed -->
+        <div id="postsFeed" class="posts-feed">
+          <div class="loading">Loading posts...</div>
+        </div>
+      </main>
+
+      <!-- Right Sidebar -->
+      <aside class="sidebar right-sidebar">
+        <div class="sidebar-card">
+          <h3>Who to Follow</h3>
+          <div id="suggestedUsers" class="suggested-users"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Modal for Login -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div id="authForm">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <input type="email" id="loginEmail" placeholder="Email" required>
+          <input type="password" id="loginPassword" placeholder="Password" required>
+          <button type="submit" class="btn btn-primary">Login</button>
+          <p>Don't have an account? <a href="#" id="switchToRegister">Register here</a></p>
+        </form>
+        <form id="registerForm" style="display: none;">
+          <input type="text" id="registerUsername" placeholder="Username" required>
+          <input type="email" id="registerEmail" placeholder="Email" required>
+          <input type="password" id="registerPassword" placeholder="Password" required>
+          <button type="submit" class="btn btn-primary">Register</button>
+          <p>Already have an account? <a href="#" id="switchToLogin">Login here</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
