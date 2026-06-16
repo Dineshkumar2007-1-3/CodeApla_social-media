@@ -7,8 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <!-- Navigation -->
+  <div class="page-shell">
     <nav class="navbar">
       <div class="nav-container">
         <h1 class="logo">SocialHub</h1>
@@ -20,56 +19,85 @@
       </div>
     </nav>
 
-    <!-- Profile Section -->
-    <div class="profile-container">
-      <!-- Profile Header -->
-      <div class="profile-header">
-        <div class="profile-cover"></div>
-        <div class="profile-info">
-          <img id="profileAvatar" src="https://via.placeholder.com/120" alt="Profile Avatar" class="profile-avatar">
-          <div class="profile-details">
-            <h1 id="profileUsername">Username</h1>
-            <p id="profileBio">Bio goes here</p>
-            <p id="profileLocation"><i>📍</i> Location</p>
-            <div class="profile-stats">
-              <div class="stat">
-                <span class="stat-number" id="postsCount">0</span>
-                <span class="stat-label">Posts</span>
+    <section class="profile-hero">
+      <div class="container">
+        <div class="profile-banner">
+          <div class="profile-cover"></div>
+          <div class="profile-top">
+            <img id="profileAvatar" src="https://via.placeholder.com/140" alt="Profile Avatar" class="profile-avatar" onerror="this.src='https://via.placeholder.com/140'">
+            <div class="profile-summary">
+              <div class="profile-meta">
+                <h1 id="profileUsername">Username</h1>
+                <p id="profileBio">Bio goes here</p>
+                <p id="profileLocation"><i>📍</i> Location</p>
               </div>
-              <div class="stat">
-                <span class="stat-number" id="followersCount">0</span>
-                <span class="stat-label">Followers</span>
-              </div>
-              <div class="stat">
-                <span class="stat-number" id="followingCount">0</span>
-                <span class="stat-label">Following</span>
+              <div class="profile-buttons">
+                <button id="editProfileBtn" class="btn btn-secondary">Edit Profile</button>
               </div>
             </div>
           </div>
-          <button id="editProfileBtn" class="btn btn-secondary">Edit Profile</button>
+        </div>
+
+        <div class="profile-stats-grid">
+          <div class="stat-card">
+            <span class="stat-number" id="postsCount">0</span>
+            <span class="stat-label">Posts</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="followersCount">0</span>
+            <span class="stat-label">Followers</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="followingCount">0</span>
+            <span class="stat-label">Following</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">4</span>
+            <span class="stat-label">Badges</span>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Edit Profile Modal -->
-      <div id="editProfileModal" class="modal hidden">
-        <div class="modal-content">
-          <span class="close">&times;</span>
-          <h2>Edit Profile</h2>
-          <form id="editProfileForm">
-            <input type="text" id="editBio" placeholder="Bio" maxlength="150">
-            <input type="text" id="editAvatar" placeholder="Avatar URL">
-            <input type="text" id="editLocation" placeholder="Location">
-            <button type="submit" class="btn btn-primary">Save Changes</button>
-          </form>
+    <div class="container">
+      <section class="profile-main">
+        <div class="about-card">
+          <div class="section-heading">
+            <div>
+              <h2>About Me</h2>
+              <p>Keep your profile details up to date so your community can connect with you.</p>
+            </div>
+          </div>
+          <div class="about-content">
+            <p class="about-bio">Add a short bio to tell people what you love.</p>
+          </div>
         </div>
-      </div>
 
-      <!-- User's Posts -->
-      <div class="user-posts">
-        <h2>Posts</h2>
-        <div id="userPostsFeed" class="posts-feed">
-          <div class="loading">Loading posts...</div>
+        <div class="user-posts">
+          <div class="section-heading">
+            <div>
+              <h2>Recent Posts</h2>
+              <p>Your latest activity is shown below.</p>
+            </div>
+          </div>
+          <div id="userPostsFeed" class="posts-feed">
+            <div class="loading">Loading posts...</div>
+          </div>
         </div>
+      </section>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Edit Profile</h2>
+        <form id="editProfileForm">
+          <input type="text" id="editBio" placeholder="Bio" maxlength="150">
+          <input type="text" id="editAvatar" placeholder="Avatar URL">
+          <input type="text" id="editLocation" placeholder="Location">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
       </div>
     </div>
   </div>

@@ -7,8 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <!-- Navigation -->
+  <div class="page-shell">
     <nav class="navbar">
       <div class="nav-container">
         <h1 class="logo">SocialHub</h1>
@@ -20,45 +19,85 @@
       </div>
     </nav>
 
-    <!-- Main Content -->
-    <div class="main-content">
-      <!-- Left Sidebar -->
-      <aside class="sidebar left-sidebar">
-        <div class="sidebar-card">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="#feed">Feed</a></li>
-            <li><a href="#trending">Trending</a></li>
-            <li><a href="#saved">Saved Posts</a></li>
-          </ul>
+    <header class="hero-banner">
+      <div class="hero-content">
+        <p class="eyebrow">Good afternoon</p>
+        <h1>Stay connected. Share your voice.</h1>
+        <p class="hero-copy">Discover the latest posts from your friends, jump into trending conversations, and keep your feed fresh every day.</p>
+        <div class="hero-stats">
+          <div>
+            <strong>24</strong>
+            <span>New posts</span>
+          </div>
+          <div>
+            <strong>8</strong>
+            <span>Suggested follows</span>
+          </div>
+          <div>
+            <strong>120</strong>
+            <span>Notifications</span>
+          </div>
         </div>
-      </aside>
+      </div>
+      <div class="hero-actions">
+        <a href="#postForm" class="btn btn-primary">Create Post</a>
+        <a href="#trending" class="btn btn-secondary">Explore Trending</a>
+      </div>
+    </header>
 
-      <!-- Feed Section -->
-      <main class="feed">
-        <!-- Create Post Section -->
-        <div class="create-post">
-          <h2>Create a Post</h2>
-          <form id="postForm">
-            <textarea id="postContent" placeholder="What's on your mind?" required></textarea>
-            <input type="text" id="postImage" placeholder="Image URL (optional)">
-            <button type="submit" class="btn btn-primary">Post</button>
-          </form>
-        </div>
+    <div class="container">
+      <div class="main-content">
+        <aside class="sidebar left-sidebar">
+          <div class="sidebar-card">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#feed">Feed</a></li>
+              <li><a href="#trending">Trending</a></li>
+              <li><a href="#saved">Saved Posts</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-card highlight-card">
+            <h3>Daily Tip</h3>
+            <p>Share a memorable moment with a photo or short story to boost engagement.</p>
+          </div>
+        </aside>
 
-        <!-- Posts Feed -->
-        <div id="postsFeed" class="posts-feed">
-          <div class="loading">Loading posts...</div>
-        </div>
-      </main>
+        <main class="feed">
+          <div class="create-post">
+            <div class="section-heading">
+              <div>
+                <h2>Create a Post</h2>
+                <p>Write something meaningful and share it with your community.</p>
+              </div>
+            </div>
+            <form id="postForm">
+              <textarea id="postContent" placeholder="What's on your mind?" required></textarea>
+              <input type="text" id="postImage" placeholder="Image URL (optional)">
+              <button type="submit" class="btn btn-primary">Post</button>
+            </form>
+          </div>
 
-      <!-- Right Sidebar -->
-      <aside class="sidebar right-sidebar">
-        <div class="sidebar-card">
-          <h3>Who to Follow</h3>
-          <div id="suggestedUsers" class="suggested-users"></div>
-        </div>
-      </aside>
+          <div id="postsFeed" class="posts-feed">
+            <div class="loading">Loading posts...</div>
+          </div>
+        </main>
+
+        <aside class="sidebar right-sidebar">
+          <div class="sidebar-card">
+            <h3>Trending</h3>
+            <div class="tag-list" id="trending">
+              <span class="tag-badge">#Design</span>
+              <span class="tag-badge">#Startup</span>
+              <span class="tag-badge">#Community</span>
+              <span class="tag-badge">#Wellness</span>
+            </div>
+          </div>
+          <div class="sidebar-card">
+            <h3>Who to Follow</h3>
+            <div id="suggestedUsers" class="suggested-users"></div>
+          </div>
+        </aside>
+      </div>
     </div>
   </div>
 

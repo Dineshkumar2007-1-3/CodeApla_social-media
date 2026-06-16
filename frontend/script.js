@@ -24,6 +24,18 @@ function checkAuthentication() {
   }
 }
 
+function normalizeUser(user) {
+  if (!user) return user;
+  if (!user.id && user._id) {
+    user.id = user._id;
+  }
+  return user;
+}
+
+function getCurrentUserId() {
+  return currentUser?.id || currentUser?._id;
+}
+
 function showAuthModal() {
   const modal = document.getElementById('authModal');
   modal.classList.remove('hidden');
@@ -44,7 +56,7 @@ async function fetchCurrentUser() {
     });
     
     if (response.ok) {
-      currentUser = await response.json();
+      currentUser = normalizeUser(await response.json());
       closeAuthModal();
     } else {
       localStorage.removeItem('token');
@@ -145,7 +157,7 @@ async function handleLogin(e) {
     
     if (response.ok) {
       localStorage.setItem('token', data.token);
-      currentUser = data.user;
+      currentUser = normalizeUser(data.user);
       closeAuthModal();
       location.reload();
     } else {
@@ -175,7 +187,7 @@ async function handleRegister(e) {
     
     if (response.ok) {
       localStorage.setItem('token', data.token);
-      currentUser = data.user;
+      currentUser = normalizeUser(data.user);
       closeAuthModal();
       location.reload();
     } else {
@@ -281,11 +293,13 @@ function renderPosts(posts) {
 function createPostHTML(post) {
   const isLiked = currentUser && post.likes.some(like => like._id === currentUser.id);
   const isOwnPost = currentUser && post.author._id === currentUser.id;
+  const authorAvatar = post.author?.profile?.avatar || post.author?.avatar || 'https://via.placeholder.com/50';
+  const hasPostImage = post.image && post.image.trim().length > 0;
   
   return `
     <div class="post" data-post-id="${post._id}">
       <div class="post-header">
-        <img src="${post.author.profile?.avatar || 'https://via.placeholder.com/50'}" alt="Avatar" class="post-avatar">
+        <img src="${authorAvatar}" alt="Avatar" class="post-avatar" onerror="this.src='https://via.placeholder.com/50'">
         <div class="post-author-info">
           <div class="post-author-name">${post.author.username}</div>
           <div class="post-timestamp">${new Date(post.createdAt).toLocaleDateString()}</div>
@@ -295,7 +309,7 @@ function createPostHTML(post) {
       
       <div class="post-content">${post.content}</div>
       
-      ${post.image ? `<img src="${post.image}" alt="Post" class="post-image">` : ''}
+      ${hasPostImage ? `<img src="${post.image}" alt="Post" class="post-image" onerror="this.src='https://via.placeholder.com/600x320'">` : ''}
       
       <div class="post-actions">
         <div class="post-action like-btn ${isLiked ? 'liked' : ''}" data-post-id="${post._id}">
@@ -432,7 +446,8 @@ async function loadUserProfile() {
   if (!currentUser) return;
   
   try {
-    const response = await fetch(`${API_BASE_URL}/users/${currentUser.id}`);
+    const userId = getCurrentUserId();
+    const response = await fetch(`${API_BASE_URL}/users/${userId}`);
     const user = await response.json();
     
     document.getElementById('profileUsername').textContent = user.username;
@@ -453,7 +468,8 @@ async function loadUserPosts() {
     const response = await fetch(`${API_BASE_URL}/posts`);
     const posts = await response.json();
     
-    const userPosts = posts.filter(post => post.author._id === currentUser.id);
+    const userId = getCurrentUserId();
+    const userPosts = posts.filter(post => post.author._id === userId);
     
     const userPostsFeed = document.getElementById('userPostsFeed');
     if (userPostsFeed) {
@@ -478,7 +494,7 @@ async function handleEditProfile(e) {
   const location = document.getElementById('editLocation').value;
   
   try {
-    const response = await fetch(`${API_BASE_URL}/users/${currentUser.id}`, {
+    const response = await fetch(`${API_BASE_URL}/users/${getCurrentUserId()}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
